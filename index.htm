@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body{
+margin:0;
+background:#000;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+perspective:1000px;
+font-family:Arial;
+}
+#heart{
+position:relative;
+width:300px;
+height:300px;
+transform-style:preserve-3d;
+animation:spin 10s linear infinite;
+}
+span{
+position:absolute;
+color:#ff2d75;
+font-size:14px;
+text-shadow:0 0 10px hotpink;
+animation:fade 2s infinite alternate;
+}
+@keyframes spin{
+from{transform:rotateY(0) rotateX(20deg);}
+to{transform:rotateY(360deg) rotateX(20deg);}
+}
+@keyframes fade{
+from{opacity:.2;}
+to{opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div id="heart"></div>
+
+<script>
+let h=document.getElementById("heart");
+
+for(let t=0;t<Math.PI*2;t+=0.12){
+
+let x=16*Math.pow(Math.sin(t),3);
+let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+
+for(let z=-100;z<=100;z+=25){
+
+let s=document.createElement("span");
+
+s.innerHTML="I love you";
+
+s.style.left=(x*10+150)+"px";
+s.style.top=(-y*10+150)+"px";
+
+s.style.transform=`translateZ(${z}px)`;
+
+s.style.animationDelay=Math.random()*2+"s";
+
+h.appendChild(s);
+
+}
+
+}
+</script>
+
+</body>
+</html>
